@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Aprende cómo una interfaz comunica el resultado de tus acciones con el caso de una entrega escolar.">
+  <title>Diseño de interacción | Wiki Multimedia</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/interaccion.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#inicio">Wiki Multimedia</a>
+      <nav aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#temas">Temas</a>
+        <a href="#caso">Ejemplo</a>
+        <a href="#ejercicio">Ejercicio</a>
+        <a href="#glosario">Glosario</a>
+      </nav>
+    </div>
+  </header>
+  <main id="contenido" class="wrap">
+    <article id="inicio">
+      <p class="crumb"><a href="#inicio">Inicio</a> / <a href="#temas">Temas</a> / Diseño de interacción</p>
+      <header class="hero">
+        <div>
+          <h1>Diseño de interacción</h1>
+          <p class="intro">Descubre cómo una interfaz responde a tus acciones y te indica qué hacer después.</p>
+          <div class="actions">
+            <a class="button" href="#caso">Ver el ejemplo</a>
+            <a class="button secondary" href="#glosario">Ir al glosario</a>
+          </div>
+        </div>
+        <a href="media/01_portada_entrega.webp" class="recurso" data-ampliar aria-label="Ampliar imagen de portada"><img class="hero-image" src="media/01_portada_entrega.webp" width="960" height="540" alt="Ventana de una entrega escolar que confirma que el archivo fue enviado."></a>
+      </header>
+      <section id="temas" aria-labelledby="titulo-temas">
+        <h2 id="titulo-temas">¿Qué estudia el diseño de interacción?</h2>
+        <p>El diseño de interacción define qué puede hacer una persona en una interfaz y cómo responde el sistema. Por ejemplo, después de pulsar un botón para enviar una tarea, un aviso de progreso indica que el sistema recibió la acción y sigue trabajando.</p>
+      <p class="regreso"><a href="#inicio">↑ Volver al inicio</a></p>
+      </section>
+      <section id="caso" aria-labelledby="titulo-caso">
+        <h2 id="titulo-caso">¿Se subió mi tarea?</h2>
+        <p>Alex está por subir su primer proyecto de Diseño Multimedia. Pulsa «Enviar» y la pantalla queda igual. Como no sabe si el archivo se cargó, duda si debe pulsar otra vez. Veamos cómo cambia la experiencia cuando la interfaz comunica cada estado.</p>
+        <h3>Después de pulsar Enviar</h3>
+        <p><a href="media/02_secuencia_de_estados.svg" data-ampliar>Ampliar secuencia de estados</a></p>
+        <picture class="sequence">
+          <img src="media/02_secuencia_de_estados.svg" width="912" height="152" loading="lazy" alt="Tres estados. Enviar archivo inicia la acción. Subiendo archivo indica que el sistema está trabajando. Entrega enviada confirma el resultado.">
+        </picture>
+        <ol class="sequence-mobile">
+          <li><strong>Enviar archivo.</strong> Alex inicia el envío.</li>
+          <li><strong>Subiendo archivo.</strong> La interfaz indica que está trabajando.</li>
+          <li><strong>Entrega enviada.</strong> La interfaz confirma el resultado.</li>
+        </ol>
+        <div class="demo">
+          <div>
+            <h3>Prueba el envío</h3>
+            <p>Simula la entrega de un archivo de ejemplo.</p>
+            <button class="button" id="enviar" type="button" hidden>Enviar archivo</button>
+            <p class="status" id="estado" role="status"></p>
+          </div>
+          <div>
+            <button class="button secondary" id="animar" type="button" hidden>Reproducir animación</button>
+            <div id="animacion" class="animation"></div>
+            <noscript><p>La secuencia de arriba muestra los tres estados del envío.</p></noscript>
+          </div>
+        </div>
+      <p class="regreso"><a href="#inicio">↑ Volver al inicio</a></p>
+      </section>
+      <section id="ejercicio" aria-labelledby="titulo-ejercicio">
+        <h2 id="titulo-ejercicio">Diseña un mensaje de confirmación</h2>
+        <p>Imagina que alguien guarda un cambio en su perfil. Escribe dos mensajes breves, uno para indicar que el sistema está trabajando y otro para confirmar que el cambio quedó guardado.</p>
+        <details>
+          <summary>Ver un ejemplo de respuesta</summary>
+          <p>Mientras se procesa el cambio, «Guardando cambios…». Cuando se completa, «Cambios guardados».</p>
+        </details>
+      <p class="regreso"><a href="#inicio">↑ Volver al inicio</a></p>
+      </section>
+      <section id="glosario" aria-labelledby="titulo-glosario">
+        <h2 id="titulo-glosario">Glosario</h2>
+        <dl>
+          <dt>Acción</dt><dd>Lo que hace una persona para iniciar o cambiar algo en la interfaz.</dd>
+          <dt>Estado del sistema</dt><dd>La situación actual de un proceso, como una carga en curso.</dd>
+          <dt>Retroalimentación</dt><dd>La respuesta que comunica qué está pasando o qué resultado tuvo la acción.</dd>
+        </dl>
+      <p class="regreso"><a href="#inicio">↑ Volver al inicio</a></p>
+      </section>
+    </article>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <p>Wiki Multimedia · UVM · Etapa 5 · Trabajo individual</p>
+      <p>Fuente conceptual · <a href="https://www.nngroup.com/articles/ten-usability-heuristics/">Jakob Nielsen, 10 Usability Heuristics for User Interface Design</a></p>
+    </div>
+  </footer>
+<dialog id="visor" aria-labelledby="titulo-visor">
+    <div class="visor-cabecera"><h2 id="titulo-visor">Recurso multimedia</h2><button id="cerrar-visor" class="button secondary" type="button">Cerrar</button></div>
+    <img id="imagen-ampliada" alt="">
+  </dialog>
+</body>
+</html>
